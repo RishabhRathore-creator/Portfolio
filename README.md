@@ -42,7 +42,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
+   git clone https://github.com/RishabhRathore-creator/Portfolio
    cd "Portfolio Website"
    ```
 
