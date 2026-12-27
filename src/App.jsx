@@ -163,7 +163,7 @@ export default function App() {
                 </a>
               </nav>
             </div>
-            <aside className="hero-aside" aria-label="Profile summary">
+            <aside className="hero-aside reveal" data-reveal aria-label="Profile summary">
               <p className="status-label">Current focus</p>
               <dl>
                 <div>
@@ -191,13 +191,18 @@ export default function App() {
               description="Applied machine learning, data analytics, and generative AI with a practical approach to measurable outcomes."
             />
             <div className="about-grid">
-              <div className="about-copy">
+              <div className="about-copy reveal" data-reveal>
                 <p>{profile.about}</p>
                 <p>{profile.aboutSecond}</p>
               </div>
               <ul className="principles">
-                {principles.map((principle) => (
-                  <li className="principle" key={principle.number}>
+                {principles.map((principle, index) => (
+                  <li
+                    className="principle reveal"
+                    data-reveal
+                    key={principle.number}
+                    style={{ '--reveal-delay': `${index * 70}ms` }}
+                  >
                     <span className="principle-number">{principle.number}</span>
                     <div>
                       <strong>{principle.title}</strong>
@@ -233,8 +238,13 @@ export default function App() {
               description="Data science, programming, quantitative finance, web tools, and the soft skills behind effective delivery."
             />
             <div className="skills-grid">
-              {skillGroups.map((group) => (
-                <article className="skill-group" key={group.title}>
+              {skillGroups.map((group, index) => (
+                <article
+                  className="skill-group reveal"
+                  data-reveal
+                  key={group.title}
+                  style={{ '--reveal-delay': `${index * 70}ms` }}
+                >
                   <h3>{group.title}</h3>
                   <ul className="skill-list">
                     {group.skills.map((skill) => (
@@ -257,8 +267,13 @@ export default function App() {
               description="Hands-on experience in MIS reporting, campaign analytics, team leadership, and client delivery."
             />
             <ol className="timeline">
-              {experience.map((item) => (
-                <li className="timeline-item" key={item.period}>
+              {experience.map((item, index) => (
+                <li
+                  className="timeline-item reveal"
+                  data-reveal
+                  key={item.period}
+                  style={{ '--reveal-delay': `${index * 70}ms` }}
+                >
                   <span className="timeline-period">{item.period}</span>
                   <div className="timeline-content">
                     <h3>{item.role}</h3>
@@ -278,8 +293,13 @@ export default function App() {
               description="Academic study and focused technical training across computer science, data science, and applied AI."
             />
             <ol className="timeline">
-              {education.map((item) => (
-                <li className="timeline-item" key={`${item.period}-${item.role}`}>
+              {education.map((item, index) => (
+                <li
+                  className="timeline-item reveal"
+                  data-reveal
+                  key={`${item.period}-${item.role}`}
+                  style={{ '--reveal-delay': `${index * 70}ms` }}
+                >
                   <span className="timeline-period">{item.period}</span>
                   <div className="timeline-content">
                     <h3>{item.role}</h3>
@@ -293,7 +313,7 @@ export default function App() {
 
         <section className="section surface" id="contact">
           <div className="container contact-grid">
-            <div className="contact-copy">
+            <div className="contact-copy reveal" data-reveal>
               <p className="section-kicker">Contact</p>
               <h2>Looking for a Data Science or Analytics Role?</h2>
               <p>

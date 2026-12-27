@@ -69,7 +69,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={submit} noValidate>
+    <form className="contact-form reveal" data-reveal onSubmit={submit} noValidate>
       <div className="field">
         <label htmlFor="name">Name</label>
         <input

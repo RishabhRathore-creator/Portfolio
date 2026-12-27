@@ -414,16 +414,17 @@
   background: var(--bg-surface);
   box-shadow: var(--shadow-card);
   transition: transform 220ms var(--ease), border-color 220ms var(--ease),
-    box-shadow 220ms var(--ease), opacity 600ms var(--ease);
+    box-shadow 220ms var(--ease);
 }
 
-.project-card.reveal {
+.reveal {
   opacity: 0;
   transform: translateY(1.5rem);
+  transition: opacity 560ms var(--ease), transform 560ms var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.project-card.reveal.reveal-visible {
+.reveal.reveal-visible {
   opacity: 1;
   transform: translateY(0);
 }
