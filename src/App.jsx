@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
 import ContactForm from './components/ContactForm.jsx';
+import HairlineTerrain from './components/HairlineTerrain.jsx';
 import Icon from './components/Icon.jsx';
-import ProjectCard from './components/ProjectCard.jsx';
+import ProjectShowcase from './components/ProjectShowcase.jsx';
 import SectionHeading from './components/SectionHeading.jsx';
-import SkillBadge from './components/SkillBadge.jsx';
+import SkillText from './components/SkillText.jsx';
 import {
   education,
   experience,
   navigation,
-  principles,
   profile,
   projects,
   skillGroups
@@ -41,37 +42,13 @@ function useActiveSection(sectionIds) {
   return activeSection;
 }
 
-function useReveal() {
-  useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]');
-
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('reveal-visible'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -12%', threshold: 0.12 }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-}
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    window.matchMedia('(max-width: 760px)').matches
+  );
   const activeSection = useActiveSection(sectionIds);
-  useReveal();
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 16);
@@ -84,6 +61,13 @@ export default function App() {
     document.body.classList.toggle('menu-open', menuOpen);
     return () => document.body.classList.remove('menu-open');
   }, [menuOpen]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 760px)');
+    const updateMobile = () => setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener('change', updateMobile);
+    return () => mediaQuery.removeEventListener('change', updateMobile);
+  }, []);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -98,7 +82,6 @@ export default function App() {
       <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
         <nav className="container nav" aria-label="Primary navigation">
           <a className="brand" href="#top" onClick={closeMenu}>
-            <span className="brand-mark" aria-hidden="true" />
             Rishabh Rathore
           </a>
           <button
@@ -109,9 +92,18 @@ export default function App() {
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <span aria-hidden="true">{menuOpen ? '×' : '≡'}</span>
+            <span className="menu-icon menu-icon-open" aria-hidden="true">
+              ≡
+            </span>
+            <span className="menu-icon menu-icon-close" aria-hidden="true">
+              ×
+            </span>
           </button>
-          <ul id="nav-links" className={`nav-links${menuOpen ? ' open' : ''}`}>
+          <ul
+            id="nav-links"
+            className={`nav-links${menuOpen ? ' open' : ''}`}
+            inert={isMobile && !menuOpen ? true : undefined}
+          >
             {navigation.map((item) => (
               <li key={item.id}>
                 <a
@@ -132,19 +124,24 @@ export default function App() {
         <section className="hero" id="top">
           <div className="container hero-grid">
             <div>
-              <p className="eyebrow">Data Science · Applied ML · GenAI</p>
               <h1>
                 Rishabh
                 <span>Rathore.</span>
               </h1>
               <p className="hero-summary">{profile.intro}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#work">
-                  View Selected Work
-                </a>
-                <a className="button button-secondary" href={`mailto:${profile.email}`}>
-                  Start a conversation
-                </a>
+                <Button
+                  label="View selected work"
+                  href="#work"
+                  variant="primary"
+                  className="button button-primary"
+                />
+                <Button
+                  label="Email Rishabh"
+                  href={`mailto:${profile.email}`}
+                  variant="secondary"
+                  className="button button-secondary"
+                />
               </div>
               <nav className="hero-socials" aria-label="Professional profiles">
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
@@ -163,54 +160,38 @@ export default function App() {
                 </a>
               </nav>
             </div>
-            <aside className="hero-aside reveal" data-reveal aria-label="Profile summary">
-              <p className="status-label">Current focus</p>
-              <dl>
-                <div>
-                  <dt>Speciality</dt>
-                  <dd>{profile.role}</dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd>{profile.location}</dd>
-                </div>
-                <div>
-                  <dt>Availability</dt>
-                  <dd>{profile.availability}</dd>
-                </div>
-              </dl>
-            </aside>
+            <div className="hero-visual">
+              <HairlineTerrain />
+              <aside className="hero-aside" aria-label="Profile summary">
+                <dl>
+                  <div>
+                    <dt>Speciality</dt>
+                    <dd>{profile.role}</dd>
+                  </div>
+                  <div>
+                    <dt>Location</dt>
+                    <dd>{profile.location}</dd>
+                  </div>
+                  <div>
+                    <dt>Availability</dt>
+                    <dd>{profile.availability}</dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
           </div>
         </section>
 
         <section className="section surface" id="about">
           <div className="container">
             <SectionHeading
-              kicker="About"
-              title="Engineering with intent."
-              description="Applied machine learning, data analytics, and generative AI with a practical approach to measurable outcomes."
+              title="Computer science postgraduate"
             />
             <div className="about-grid">
-              <div className="about-copy reveal" data-reveal>
+              <div className="about-copy">
                 <p>{profile.about}</p>
                 <p>{profile.aboutSecond}</p>
               </div>
-              <ul className="principles">
-                {principles.map((principle, index) => (
-                  <li
-                    className="principle reveal"
-                    data-reveal
-                    key={principle.number}
-                    style={{ '--reveal-delay': `${index * 70}ms` }}
-                  >
-                    <span className="principle-number">{principle.number}</span>
-                    <div>
-                      <strong>{principle.title}</strong>
-                      <span>{principle.text}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
@@ -218,38 +199,25 @@ export default function App() {
         <section className="section" id="work">
           <div className="container">
             <SectionHeading
-              kicker="Selected work"
-              title="Projects that turn models into products."
-              description="Machine learning, generative AI, and open-source work shaped around useful outcomes."
+              title="Selected projects"
             />
-            <div className="project-grid">
-              {projects.map((project, index) => (
-                <ProjectCard project={project} index={index} key={project.title} />
-              ))}
-            </div>
+            <ProjectShowcase projects={projects} />
           </div>
         </section>
 
         <section className="section surface" id="skills">
           <div className="container">
             <SectionHeading
-              kicker="Capabilities"
-              title="A focused data & AI toolkit."
-              description="Data science, programming, quantitative finance, web tools, and the soft skills behind effective delivery."
+              title="Data science skills"
             />
             <div className="skills-grid">
-              {skillGroups.map((group, index) => (
-                <article
-                  className="skill-group reveal"
-                  data-reveal
-                  key={group.title}
-                  style={{ '--reveal-delay': `${index * 70}ms` }}
-                >
+              {skillGroups.map((group) => (
+                <article className="skill-group" key={group.title}>
                   <h3>{group.title}</h3>
                   <ul className="skill-list">
                     {group.skills.map((skill) => (
                       <li key={skill}>
-                        <SkillBadge>{skill}</SkillBadge>
+                        <SkillText>{skill}</SkillText>
                       </li>
                     ))}
                   </ul>
@@ -262,18 +230,11 @@ export default function App() {
         <section className="section" id="experience">
           <div className="container">
             <SectionHeading
-              kicker="Experience"
-              title="Leadership, analysis & delivery."
-              description="Hands-on experience in MIS reporting, campaign analytics, team leadership, and client delivery."
+              title="Work experience"
             />
             <ol className="timeline">
-              {experience.map((item, index) => (
-                <li
-                  className="timeline-item reveal"
-                  data-reveal
-                  key={item.period}
-                  style={{ '--reveal-delay': `${index * 70}ms` }}
-                >
+              {experience.map((item) => (
+                <li className="timeline-item" key={item.period}>
                   <span className="timeline-period">{item.period}</span>
                   <div className="timeline-content">
                     <h3>{item.role}</h3>
@@ -288,18 +249,11 @@ export default function App() {
         <section className="section surface" id="education">
           <div className="container">
             <SectionHeading
-              kicker="Education & credentials"
-              title="A foundation in computer science."
-              description="Academic study and focused technical training across computer science, data science, and applied AI."
+              title="Education and certifications"
             />
             <ol className="timeline">
-              {education.map((item, index) => (
-                <li
-                  className="timeline-item reveal"
-                  data-reveal
-                  key={`${item.period}-${item.role}`}
-                  style={{ '--reveal-delay': `${index * 70}ms` }}
-                >
+              {education.map((item) => (
+                <li className="timeline-item" key={`${item.period}-${item.role}`}>
                   <span className="timeline-period">{item.period}</span>
                   <div className="timeline-content">
                     <h3>{item.role}</h3>
@@ -313,37 +267,26 @@ export default function App() {
 
         <section className="section surface" id="contact">
           <div className="container contact-grid">
-            <div className="contact-copy reveal" data-reveal>
-              <p className="section-kicker">Contact</p>
-              <h2>Looking for a Data Science or Analytics Role?</h2>
-              <p>
-                Open to opportunities in revenue optimisation, demand forecasting, pricing, and applied
-                analytics. Share a role or project to start a conversation.
-              </p>
+            <div className="contact-copy">
+              <h2>Data science opportunities</h2>
               <div className="contact-links">
                 <a className="email-link" href={`mailto:${profile.email}`}>
                   <span className="contact-icon">
                     <Icon name="mail" size={21} />
                   </span>
-                  <span className="contact-label">Email</span>
                   <strong>{profile.email}</strong>
-                  <Icon name="external" size={18} />
                 </a>
                 <a className="email-link" href={`tel:${profile.phone.replace(/\s/g, '')}`}>
                   <span className="contact-icon">
                     <Icon name="phone" size={21} />
                   </span>
-                  <span className="contact-label">Phone</span>
                   <strong>{profile.phone}</strong>
-                  <Icon name="external" size={18} />
                 </a>
                 <a className="email-link" href={profile.resume} download>
                   <span className="contact-icon">
                     <Icon name="document" size={21} />
                   </span>
-                  <span className="contact-label">Document</span>
                   <strong>Download resume</strong>
-                  <Icon name="external" size={18} />
                 </a>
               </div>
             </div>
