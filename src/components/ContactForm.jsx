@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { TextArea } from '@astryxdesign/core/TextArea';
+import { TextInput } from '@astryxdesign/core/TextInput';
 
 const initialForm = { name: '', email: '', message: '' };
 
@@ -25,8 +28,7 @@ export default function ContactForm() {
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [hasUnsavedChanges]);
 
-  function updateField(event) {
-    const { name, value } = event.target;
+  function updateField(name, value) {
     setForm((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
   }
@@ -69,83 +71,78 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form reveal" data-reveal onSubmit={submit} noValidate>
-      <div className="field">
-        <label htmlFor="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          value={form.name}
-          onChange={updateField}
-          ref={(element) => {
-            fieldRefs.current.name = element;
-          }}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? 'name-error' : undefined}
-          autoComplete="name"
-        />
-        {errors.name && (
-          <p className="field-error" id="name-error">
-            {errors.name}
-          </p>
-        )}
-      </div>
+    <form className="contact-form" onSubmit={submit} noValidate>
+      <TextInput
+        id="name"
+        label="Name"
+        htmlName="name"
+        value={form.name}
+        onChange={(value) => updateField('name', value)}
+        ref={(element) => {
+          fieldRefs.current.name = element;
+        }}
+        status={errors.name ? { type: 'error', message: errors.name } : undefined}
+        statusVariant="detached"
+        autoComplete="name"
+        containerClassName="field"
+        controlClassName="field-control"
+        width="100%"
+      />
 
-      <div className="field">
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={updateField}
-          ref={(element) => {
-            fieldRefs.current.email = element;
-          }}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? 'email-error' : undefined}
-          autoComplete="email"
-          spellCheck={false}
-        />
-        {errors.email && (
-          <p className="field-error" id="email-error">
-            {errors.email}
-          </p>
-        )}
-      </div>
+      <TextInput
+        id="email"
+        label="Email"
+        htmlName="email"
+        type="email"
+        value={form.email}
+        onChange={(value) => updateField('email', value)}
+        ref={(element) => {
+          fieldRefs.current.email = element;
+        }}
+        status={errors.email ? { type: 'error', message: errors.email } : undefined}
+        statusVariant="detached"
+        autoComplete="email"
+        hasSpellCheck={false}
+        containerClassName="field"
+        controlClassName="field-control"
+        width="100%"
+      />
 
-      <div className="field">
-        <label htmlFor="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          value={form.message}
-          onChange={updateField}
-          ref={(element) => {
-            fieldRefs.current.message = element;
-          }}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? 'message-error' : undefined}
-          autoComplete="off"
-        />
-        {errors.message && (
-          <p className="field-error" id="message-error">
-            {errors.message}
-          </p>
-        )}
-      </div>
+      <TextArea
+        id="message"
+        label="Message"
+        htmlName="message"
+        value={form.message}
+        onChange={(value) => updateField('message', value)}
+        ref={(element) => {
+          fieldRefs.current.message = element;
+        }}
+        status={errors.message ? { type: 'error', message: errors.message } : undefined}
+        statusVariant="detached"
+        autoComplete="off"
+        rows={5}
+        containerClassName="field"
+        controlClassName="field-control"
+        width="100%"
+      />
 
-      <button
-        className="button button-primary"
+      <Button
+        label={
+          isSubmitting
+            ? 'Sending…'
+            : status.state === 'success'
+              ? 'Sent'
+              : 'Send message'
+        }
         type="submit"
-        disabled={isSubmitting}
+        variant="primary"
+        isLoading={isSubmitting}
         aria-busy={isSubmitting}
-      >
-        {isSubmitting && <span className="button-spinner" aria-hidden="true" />}
-        {isSubmitting ? 'Sending…' : 'Send message'}
-      </button>
+        className="button button-primary"
+        width="100%"
+      />
       <p
-        className={`form-status${status.state === 'error' ? ' error' : ''}`}
+        className={`form-status${status.state === 'error' ? ' error' : ''}${status.state === 'success' ? ' success' : ''}`}
         role="status"
         aria-live="polite"
       >

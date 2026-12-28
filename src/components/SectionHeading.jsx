@@ -1,11 +1,7 @@
-export default function SectionHeading({ kicker, title, description }) {
+export default function SectionHeading({ title }) {
   return (
-    <div className="section-heading reveal" data-reveal>
-      <div>
-        <p className="section-kicker">{kicker}</p>
-        <h2>{title}</h2>
-      </div>
-      <p>{description}</p>
+    <div className="section-heading">
+      <h2>{title}</h2>
     </div>
   );
 }
